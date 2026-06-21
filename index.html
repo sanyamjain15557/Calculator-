@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scientific Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="calculator-shell" aria-label="Scientific calculator">
+    <section class="calculator">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow">Scientific</p>
+          <h1>Calculator</h1>
+        </div>
+        <button class="mode-toggle" id="angleMode" type="button" aria-label="Switch angle mode">DEG</button>
+      </div>
+
+      <div class="display" aria-live="polite">
+        <div class="expression" id="expression">0</div>
+        <div class="result" id="result">0</div>
+      </div>
+
+      <div class="memory-row">
+        <button type="button" data-action="memory-clear">MC</button>
+        <button type="button" data-action="memory-recall">MR</button>
+        <button type="button" data-action="memory-add">M+</button>
+        <button type="button" data-action="memory-subtract">M-</button>
+        <span id="memoryStatus">Memory: 0</span>
+      </div>
+
+      <div class="keypad" aria-label="Calculator keys">
+        <button type="button" class="key utility" data-action="clear">AC</button>
+        <button type="button" class="key utility" data-action="backspace">⌫</button>
+        <button type="button" class="key function" data-insert="(">(</button>
+        <button type="button" class="key function" data-insert=")">)</button>
+        <button type="button" class="key operator" data-insert="/">÷</button>
+
+        <button type="button" class="key function" data-insert="sin(">sin</button>
+        <button type="button" class="key function" data-insert="cos(">cos</button>
+        <button type="button" class="key function" data-insert="tan(">tan</button>
+        <button type="button" class="key function" data-insert="sqrt(">√</button>
+        <button type="button" class="key operator" data-insert="*">×</button>
+
+        <button type="button" class="key function" data-insert="asin(">sin⁻¹</button>
+        <button type="button" class="key function" data-insert="acos(">cos⁻¹</button>
+        <button type="button" class="key function" data-insert="atan(">tan⁻¹</button>
+        <button type="button" class="key function" data-insert="^">xʸ</button>
+        <button type="button" class="key operator" data-insert="-">−</button>
+
+        <button type="button" class="key function" data-insert="log(">log</button>
+        <button type="button" class="key function" data-insert="ln(">ln</button>
+        <button type="button" class="key function" data-insert="exp(">eˣ</button>
+        <button type="button" class="key function" data-insert="!">x!</button>
+        <button type="button" class="key operator" data-insert="+">+</button>
+
+        <button type="button" class="key function" data-insert="pi">π</button>
+        <button type="button" class="key function" data-insert="e">e</button>
+        <button type="button" class="key function" data-insert="%">%</button>
+        <button type="button" class="key function" data-action="toggle-sign">±</button>
+        <button type="button" class="key equals" data-action="equals">=</button>
+
+        <button type="button" class="key number" data-insert="7">7</button>
+        <button type="button" class="key number" data-insert="8">8</button>
+        <button type="button" class="key number" data-insert="9">9</button>
+        <button type="button" class="key function" data-insert="abs(">abs</button>
+        <button type="button" class="key function" data-insert=",">,</button>
+
+        <button type="button" class="key number" data-insert="4">4</button>
+        <button type="button" class="key number" data-insert="5">5</button>
+        <button type="button" class="key number" data-insert="6">6</button>
+        <button type="button" class="key function" data-insert="floor(">floor</button>
+        <button type="button" class="key function" data-insert="ceil(">ceil</button>
+
+        <button type="button" class="key number" data-insert="1">1</button>
+        <button type="button" class="key number" data-insert="2">2</button>
+        <button type="button" class="key number" data-insert="3">3</button>
+        <button type="button" class="key function" data-insert="round(">round</button>
+        <button type="button" class="key function" data-insert="^2">x²</button>
+
+        <button type="button" class="key number wide" data-insert="0">0</button>
+        <button type="button" class="key number" data-insert=".">.</button>
+        <button type="button" class="key utility" data-action="ans">ANS</button>
+        <button type="button" class="key function" data-action="reciprocal">1/x</button>
+      </div>
+    </section>
+
+    <aside class="history-panel" aria-label="Calculation history">
+      <div class="panel-header">
+        <h2>History</h2>
+        <button type="button" id="clearHistory">Clear</button>
+      </div>
+      <ol id="historyList"></ol>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
